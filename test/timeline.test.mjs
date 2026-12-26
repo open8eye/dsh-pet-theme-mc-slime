@@ -193,6 +193,10 @@ test('normal animation is a calm patrol: long rests, a slow look, two soft hops'
   assert.ok(sawRightLook, 'looks right')
   assert.ok(sawRightHop, 'hops right to look around')
   assert.ok(sawBack, 'hops back to the resting spot')
+  // After the first hop the slime stays at the new spot while it looks right
+  // (no teleport back to restX between the two hops).
+  const shifted = T.sampleIdleLoop(14000, L, {}).slime
+  assert.ok(shifted.x > L.restX + 10 * L.k, 'stays on the right after hopping there')
   assert.ok(maxAir > 35 * L.k, 'the hop is still visible')
   assert.ok(airTime < loop * 0.15, `spends most of the loop on the ground (air ${airTime} ms)`)
   assert.deepEqual(T.sampleIdleLoop(1234, L, {}).slime, T.sampleIdleLoop(1234 + loop, L, {}).slime)

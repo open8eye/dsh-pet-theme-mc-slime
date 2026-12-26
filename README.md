@@ -1,5 +1,7 @@
 # dsh-pet-theme-mc-slime
 
+![MC 史莱姆桌宠预览](assets/preview.gif)
+
 一只 **Minecraft 原版风格** 的史莱姆桌宠，运行在 DeepSeek Harness Web GUI 的 `shell.overlay` 里。
 纯 Canvas 2D 绘制（像素画，最近邻放大），无图片/音频资源，只依赖客户端共享的 `react`。
 

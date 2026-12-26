@@ -462,14 +462,16 @@
   }
 
   /** Idle breathing/blink pose for the given 0..1 slice of the idle phase. */
-  function sampleIdlePose(u, L, opts) {
+  function sampleIdlePose(u, L, opts, x) {
     const idle = PHASES[IDX.idle]
-    return sampleCycle(idle.start + clamp(u, 0, 1) * idle.ms, L, opts)
+    const scene = sampleCycle(idle.start + clamp(u, 0, 1) * idle.ms, L, opts)
+    if (x !== undefined && scene.slime) scene.slime.x = x
+    return scene
   }
 
   /** Idle pose leaning and glancing toward `lookX` (-1 left, 1 right). */
-  function sampleLook(u, L, lookX, opts) {
-    const scene = sampleIdlePose(u, L, opts)
+  function sampleLook(u, L, lookX, opts, x) {
+    const scene = sampleIdlePose(u, L, opts, x === undefined ? L.restX : x)
     if (scene.slime) {
       // Ease the glance in and out so the head does not snap.
       const env = u < 0.22
@@ -551,15 +553,15 @@
     let x = L.restX
     for (const segment of PATROL) {
       if (t < segment.ms) {
-        if (segment.kind === 'rest') return sampleIdlePose(t / segment.ms, L, opts)
-        if (segment.kind === 'look') return sampleLook(t / segment.ms, L, segment.lookX, opts)
+        if (segment.kind === 'rest') return sampleIdlePose(t / segment.ms, L, opts, x)
+        if (segment.kind === 'look') return sampleLook(t / segment.ms, L, segment.lookX, opts, x)
         const toX = x + segment.dir * PATROL_SHIFT * L.k
         return samplePatrolHop(x, toX, t, L, segment.dir * 0.6, opts)
       }
       t -= segment.ms
       if (segment.kind === 'hop') x += segment.dir * PATROL_SHIFT * L.k
     }
-    return sampleIdlePose(0, L, opts)
+    return sampleIdlePose(0, L, opts, x)
   }
 
   /**
