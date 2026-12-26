@@ -1,0 +1,9 @@
+# dsh-pet-theme-mc-slime bundle patch.
+#
+# One insert mounts the Host half (a no-op, see index.js). The browser half is
+# declared by package.json `dsh.client` and binds to this row because its
+# `name` is the bare package name.
+- insert:
+    - id: pet-theme-mc-slime
+      name: 'dsh-pet-theme-mc-slime'
+      config: {}

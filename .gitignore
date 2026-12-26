@@ -1,0 +1,4 @@
+node_modules/
+.packtool/
+.preview/
+*.log

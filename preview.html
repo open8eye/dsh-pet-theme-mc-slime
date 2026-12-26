@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MC Slime Pet — standalone preview</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1b1b1c; }
+  #stage { position: fixed; inset: 0; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+  // Load the real client bundle without the DSH shell: capture its module
+  // registration, materialize the module, and mount the pet directly.
+  window.__ModuleLoader__ = { load(entry) { window.__slimeEntry = entry } }
+</script>
+<script src="./client.js"></script>
+<script>
+  (() => {
+    const entry = window.__slimeEntry
+    if (!entry) { document.body.textContent = 'client.js did not register a module'; return }
+    const mod = entry.factory(id => { throw new Error('preview does not provide ' + id) })
+    const host = document.getElementById('stage')
+    const handle = mod.__test.mountSlime(host)
+    window.addEventListener('pagehide', () => handle.dispose())
+  })()
+</script>
+</body>
+</html>

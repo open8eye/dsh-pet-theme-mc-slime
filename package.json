@@ -1,0 +1,35 @@
+{
+  "name": "dsh-pet-theme-mc-slime",
+  "version": "0.1.0",
+  "description": "A cartoon Minecraft slime pet for the DeepSeek Harness Web GUI: it hops, pauses, peers ahead, pops a question mark, splits into little slimes that scatter, then a fresh full slime hops back in from the right edge of the screen.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "preview.html",
+    "README.md"
+  ],
+  "engines": {
+    "dsh": ">=0.2.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node --check client.js && node --check index.js"
+  },
+  "license": "MIT"
+}
